@@ -92,3 +92,57 @@ Do not put real credentials in `.env.example` or commit `.env`.
 Read [router assignments](docs/ROUTER_ASSIGNMENTS.md) and
 [development guidelines](docs/DEVELOPMENT_GUIDELINES.md) before taking an
 endpoint. No repository is created, pushed, or committed by this scaffold.
+
+ PROJECT STRUCTURE
+
+Create the following structure:
+
+Kforcetech Project/
+│
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+│
+├── routers/
+│   ├── init.py
+│   ├── auth.py
+│   ├── dashboard.py
+│   ├── employees.py
+│   ├── leads.py
+│   ├── pipeline.py
+│   ├── imports.py
+│   ├── approvals.py
+│   └── activity.py
+│
+├── models/
+│   └── init.py
+│
+├── schemas/
+│   └── init.py
+│
+├── services/
+│   └── init.py
+│
+├── database/
+│   ├── init.py
+│   ├── connection.py
+│   └── base.py
+│
+├── middleware/
+│   └── init.py
+│
+├── core/
+│   ├── init.py
+│   ├── config.py
+│   ├── security.py
+│   └── permissions.py
+│
+├── utils/
+│   └── init.py
+│
+└── docs/
+├── API_DOCUMENTATION.md
+├── ROUTER_ASSIGNMENTS.md
+└── DEVELOPMENT_GUIDELINES.md
