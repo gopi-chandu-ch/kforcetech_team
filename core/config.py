@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +13,14 @@ class Settings(BaseSettings):
     reload: bool = False
 
     database_url: str | None = None
+    supabase_url: str | None = None
+    supabase_publishable_key: SecretStr | None = None
+    supabase_db_host: str | None = None
+    supabase_db_port: int | None = Field(default=None, gt=0, le=65535)
+    supabase_db_name: str | None = None
+    supabase_db_user: str | None = None
+    supabase_db_password: SecretStr | None = None
+    supabase_db_ssl_ca_path: str | None = None
     jwt_secret_key: str | None = None
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
