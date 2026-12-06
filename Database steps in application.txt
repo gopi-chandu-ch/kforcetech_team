@@ -1,0 +1,126 @@
+- python -m pip install mysql-connector-python
+- python -m pip show mysql-connector-python
+Database.py 
+-----------
+
+import mysql.connector
+from mysql.connector import Error
+
+def get_connection():
+    try:
+        connection = mysql.connector.connect(
+            host="127.0.0.1",
+            port=3306,
+            user="recruitment_app",
+            password="ReplaceWithAStrongPassword",
+            database="recruitment_db"
+        )
+
+        return connection
+
+    except Error as error:
+        print("Database connection failed:", error)
+        return None
+
+test_db.py
+----------
+from database import get_connection
+
+connection = get_connection()
+
+if connection:
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT VERSION()")
+    result = cursor.fetchone()
+
+    print("Connected successfully!")
+    print("MySQL version:", result[0])
+
+    cursor.close()
+    connection.close()
+else:
+    print("Could not connect to MySQL.")
+
+run this statement:
+python test_db.py
+
+log_operations.py:
+------------------
+
+from database import get_connection
+
+def save_log(recruiter_name, activity, log_date):
+
+    connection = get_connection()
+
+    if connection is None:
+        return False
+
+    try:
+        cursor = connection.cursor()
+
+        query = """
+        INSERT INTO recruiter_logs
+        (recruiter_name, activity, log_date)
+        VALUES (%s, %s, %s)
+        """
+
+        values = (recruiter_name, activity, log_date)
+
+        cursor.execute(query, values)
+        connection.commit()
+
+        print("Log saved successfully!")
+        return True
+
+    except Exception as error:
+        connection.rollback()
+        print("Error saving log:", error)
+        return False
+
+    finally:
+        cursor.close()
+        connection.close()
+
+Test:
+from log_operations import save_log
+
+save_log(
+    "Recruiter 01",
+    "Candidate contacted",
+    "2026-12-06"
+)
+
+Add this function to log_operations.py:
+---------------------------------------
+from database import get_connection
+
+def get_all_logs():
+
+    connection = get_connection()
+
+    if connection is None:
+        return []
+
+    cursor = None
+
+    try:
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT *
+            FROM recruiter_logs
+            ORDER BY created_at DESC
+        """)
+
+        return cursor.fetchall()
+
+    except Exception as error:
+        print("Error retrieving logs:", error)
+        return []
+
+    finally:
+        if cursor:
+            cursor.close()
+        connection.close()
