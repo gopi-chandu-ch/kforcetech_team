@@ -24,6 +24,14 @@ approval endpoints.
 `POST /auth/refresh` accepts a `refresh_token`; `POST /auth/logout` accepts a
 Bearer access token.
 
+## Resume Extraction Preview
+
+`POST /api/v1/resumes/extract` accepts an authenticated PDF or DOCX resume
+(maximum 10 MB) and returns extracted fields for recruiter review. The preview
+does not store the file or modify candidate records. Each field includes its
+value, confidence, source text, section, and review status; missing values are
+returned as `null`. Scanned PDFs are detected, but OCR is not configured.
+
 The import endpoint rejects missing or blank headers, duplicate headers,
 ambiguous aliases for the same candidate field, missing required columns,
 malformed files, and rows with a different number of values than the header.

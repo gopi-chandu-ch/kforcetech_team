@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from core.config import settings
+from routers import resume_extraction
 from routers import (
     activity,
     approvals,
@@ -77,6 +78,7 @@ app.include_router(pipeline.router)
 app.include_router(imports.router)
 app.include_router(approvals.router)
 app.include_router(activity.router)
+app.include_router(resume_extraction.router, prefix="/api/v1")
 
 
 if __name__ == "__main__":
